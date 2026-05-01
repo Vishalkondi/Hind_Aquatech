@@ -6,6 +6,9 @@ import ProductCard from "@/components/ProductCard";
 import Testimonials from "@/components/Testimonials";
 import TechnologySection from "@/components/TechnologySection";
 import ExploreSection from "@/components/ExploreSection";
+import FeaturedSolutions from "@/components/FeaturedSolutions";
+import SoftenerSection from "@/components/SoftenerSection";
+import FAQSection from "@/components/FAQSection";
 
 const categories = [
   { name: "Home Solution", image: "/images/ro.jpg", slug: "home" },
@@ -48,14 +51,14 @@ const products = [
 
 export default function HomePage() {
   return (
-    <div>
+    <div className="bg-white">
 
       {/* HERO */}
       <section className="py-20 bg-gradient-to-r from-blue-50 to-blue-100">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-10 items-center px-6">
+        <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
 
           <div>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900">
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
               Smart Water Solutions for Every Need
             </h1>
 
@@ -64,14 +67,17 @@ export default function HomePage() {
             </p>
 
             <div className="mt-6 flex gap-4">
-              <Link href="/products" className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg">
+              <Link
+                href="/products"
+                className="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg shadow-md"
+              >
                 Explore Products
               </Link>
 
               <a
                 href="https://wa.me/919876543210"
                 target="_blank"
-                className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg"
+                className="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg shadow-md"
               >
                 Get Quote
               </a>
@@ -91,11 +97,17 @@ export default function HomePage() {
       {/* TECHNOLOGY */}
       <TechnologySection />
 
-      {/* 🔥 EXPLORE SECTION (ADDED HERE) */}
+      {/* EXPLORE OPTIONS */}
       <ExploreSection />
 
+      {/* FEATURED SOLUTIONS */}
+      <FeaturedSolutions />
+
+      {/* ⭐ NEW: SOFTENER SECTION */}
+      <SoftenerSection />
+
       {/* CATEGORIES */}
-      <section className="py-16 border-t bg-gray-50">
+      <section className="py-16 bg-gray-50">
         <div className="max-w-7xl mx-auto px-6 text-center">
 
           <h2 className="text-3xl font-bold text-gray-900 mb-12">
@@ -103,7 +115,6 @@ export default function HomePage() {
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-5 gap-6">
-
             {categories.map((c, i) => (
               <Link
                 key={i}
@@ -117,7 +128,7 @@ export default function HomePage() {
                   alt={c.name}
                   width={80}
                   height={80}
-                  className="mx-auto group-hover:scale-110 transition duration-300"
+                  className="mx-auto group-hover:scale-110 transition"
                 />
 
                 <p className="mt-4 font-semibold text-gray-800 group-hover:text-blue-600 transition">
@@ -125,21 +136,24 @@ export default function HomePage() {
                 </p>
               </Link>
             ))}
-
           </div>
+
         </div>
       </section>
 
       {/* PRODUCTS */}
-      <section className="py-16 border-t">
+      <section className="py-16">
         <div className="max-w-7xl mx-auto px-6">
 
-          <div className="flex justify-between items-center mb-8">
+          <div className="flex justify-between items-center mb-10">
             <h2 className="text-3xl font-bold text-blue-700">
               Featured Products
             </h2>
 
-            <Link href="/products" className="text-blue-600 font-medium">
+            <Link
+              href="/products"
+              className="text-blue-600 font-medium hover:underline"
+            >
               View All →
             </Link>
           </div>
@@ -153,10 +167,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ⭐ NEW: FAQ SECTION */}
+      <FAQSection />
+
       {/* TESTIMONIALS */}
-      <section className="border-t">
-        <Testimonials />
-      </section>
+      <Testimonials />
 
     </div>
   );

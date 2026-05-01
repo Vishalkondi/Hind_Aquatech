@@ -5,21 +5,18 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="relative py-20 overflow-hidden">
+    <section className="relative py-20 overflow-hidden bg-gradient-to-r from-blue-50 to-blue-100">
 
-      {/* BACKGROUND GRADIENT */}
-      <div className="absolute inset-0 bg-gradient-to-r from-blue-700 to-blue-500 opacity-95" />
-
-      <div className="relative max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center text-white">
+      <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
 
         {/* TEXT CONTENT */}
         <div>
-          <h1 className="text-4xl md:text-5xl font-bold leading-tight">
+          <h1 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900">
             Smart Water Solutions <br />
             for Every Need
           </h1>
 
-          <p className="mt-4 text-lg text-blue-100">
+          <p className="mt-4 text-lg text-gray-600">
             High-quality filtration and purification systems designed for homes,
             industries, and commercial use.
           </p>
@@ -29,7 +26,7 @@ export default function Hero() {
 
             <Link
               href="/products"
-              className="bg-white text-blue-700 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition"
+              className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition shadow-md"
             >
               Explore Products
             </Link>
@@ -37,7 +34,7 @@ export default function Hero() {
             <a
               href="https://wa.me/919876543210"
               target="_blank"
-              className="bg-green-600 px-6 py-3 rounded-lg font-medium hover:bg-green-700 transition"
+              className="bg-green-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-green-700 transition shadow-md"
             >
               📩 Get Quote
             </a>
@@ -45,7 +42,7 @@ export default function Hero() {
           </div>
 
           {/* TRUST POINTS */}
-          <div className="mt-6 flex gap-6 text-sm text-blue-100">
+          <div className="mt-6 flex flex-wrap gap-6 text-sm text-gray-600">
             <span>✔ Trusted Quality</span>
             <span>✔ Affordable</span>
             <span>✔ Expert Support</span>
@@ -59,11 +56,16 @@ export default function Hero() {
             alt="Water Purifier"
             width={500}
             height={350}
-            className="rounded-xl shadow-xl"
+            className="rounded-xl shadow-xl hover:scale-105 transition duration-300"
           />
         </div>
 
       </div>
+
+      {/* OPTIONAL DECORATION (LIGHT EFFECT) */}
+      <div className="absolute -top-20 -right-20 w-72 h-72 bg-blue-200 rounded-full blur-3xl opacity-40" />
+      <div className="absolute bottom-0 -left-20 w-72 h-72 bg-blue-300 rounded-full blur-3xl opacity-30" />
+
     </section>
   );
 }

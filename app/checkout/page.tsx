@@ -20,7 +20,7 @@ export default function CheckoutPage() {
   };
 
   const validatePhone = (phone: string) => {
-    return /^[6-9]\d{9}$/.test(phone); // Indian format
+    return /^[6-9]\d{9}$/.test(phone);
   };
 
   const handleOrder = () => {
@@ -42,28 +42,27 @@ export default function CheckoutPage() {
     setError("");
     setLoading(true);
 
-    // 🔥 Clean WhatsApp Message (Professional)
-    let message = `*Hind Aquatic Solution - Inquiry*%0A%0A`;
+    // ✅ WhatsApp Message
+    let message = `*Hind Aquatic Solution - Inquiry*\n\n`;
 
-    message += `*Selected Products:*%0A`;
-
+    message += `*Selected Products:*\n`;
     items.forEach((item) => {
       message += `• ${item.name} (Qty: ${item.qty}) - ₹${
         (item.price || 0) * item.qty
-      }%0A`;
+      }\n`;
     });
 
-    message += `%0A*Total Estimated Cost:* ₹${total}%0A%0A`;
+    message += `\n*Total Estimated Cost:* ₹${total}\n\n`;
 
-    message += `*Customer Details:*%0A`;
-    message += `Name: ${form.name}%0A`;
-    message += `Phone: ${form.phone}%0A`;
-    message += `Address: ${form.address}%0A%0A`;
+    message += `*Customer Details:*\n`;
+    message += `Name: ${form.name}\n`;
+    message += `Phone: ${form.phone}\n`;
+    message += `Address: ${form.address}\n\n`;
 
     message += `Please share more details and pricing.`;
 
     window.open(
-      `https://wa.me/91XXXXXXXXXX?text=${encodeURIComponent(message)}`,
+      `https://wa.me/919876543210?text=${encodeURIComponent(message)}`,
       "_blank"
     );
 
@@ -75,28 +74,29 @@ export default function CheckoutPage() {
     <div className="bg-gray-50 min-h-screen">
       <div className="max-w-6xl mx-auto p-6">
 
-        <h1 className="text-3xl font-bold mb-6 text-gray-800">
+        {/* TITLE */}
+        <h1 className="text-3xl font-bold mb-6 text-gray-900">
           Request a Quote
         </h1>
 
         <div className="grid md:grid-cols-2 gap-8">
 
           {/* LEFT - FORM */}
-          <div className="bg-white border p-6 rounded-xl shadow-sm">
+          <div className="bg-white border border-gray-200 p-6 rounded-xl shadow-sm">
 
-            <h2 className="text-xl font-semibold mb-4">
+            <h2 className="text-xl font-semibold mb-4 text-gray-800">
               Customer Details
             </h2>
 
             {error && (
-              <p className="text-red-500 mb-3">{error}</p>
+              <p className="text-red-500 mb-3 text-sm">{error}</p>
             )}
 
             <input
               type="text"
               name="name"
               placeholder="Full Name"
-              className="w-full p-3 border mb-3 rounded focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border border-gray-300 mb-3 rounded focus:ring-2 focus:ring-blue-500 outline-none"
               onChange={handleChange}
             />
 
@@ -104,7 +104,7 @@ export default function CheckoutPage() {
               type="text"
               name="phone"
               placeholder="Phone Number"
-              className="w-full p-3 border mb-3 rounded focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border border-gray-300 mb-3 rounded focus:ring-2 focus:ring-blue-500 outline-none"
               onChange={handleChange}
             />
 
@@ -112,14 +112,14 @@ export default function CheckoutPage() {
               name="address"
               placeholder="Address"
               rows={3}
-              className="w-full p-3 border mb-3 rounded focus:ring-2 focus:ring-blue-500"
+              className="w-full p-3 border border-gray-300 mb-3 rounded focus:ring-2 focus:ring-blue-500 outline-none"
               onChange={handleChange}
             />
 
             <button
               onClick={handleOrder}
               disabled={loading}
-              className={`w-full py-3 rounded-lg transition text-white ${
+              className={`w-full py-3 rounded-lg text-white transition ${
                 loading
                   ? "bg-gray-400"
                   : "bg-green-600 hover:bg-green-700"
@@ -131,9 +131,9 @@ export default function CheckoutPage() {
           </div>
 
           {/* RIGHT - SUMMARY */}
-          <div className="bg-white border p-6 rounded-xl shadow-sm">
+          <div className="bg-white border border-gray-200 p-6 rounded-xl shadow-sm">
 
-            <h2 className="text-xl font-semibold mb-4">
+            <h2 className="text-xl font-semibold mb-4 text-gray-800">
               Selected Products
             </h2>
 
@@ -144,7 +144,7 @@ export default function CheckoutPage() {
                 {items.map((item) => (
                   <div
                     key={item.id}
-                    className="flex justify-between mb-3 text-sm"
+                    className="flex justify-between mb-3 text-sm text-gray-700"
                   >
                     <span>
                       {item.name} × {item.qty}
@@ -157,7 +157,7 @@ export default function CheckoutPage() {
 
                 <hr className="my-4" />
 
-                <h3 className="text-lg font-bold text-gray-800">
+                <h3 className="text-lg font-bold text-blue-600">
                   Total: ₹{total}
                 </h3>
               </>

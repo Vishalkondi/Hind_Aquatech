@@ -29,25 +29,21 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} 
-        bg-white text-gray-800`}
+        bg-gray-50 text-gray-800 antialiased`}
       >
         <CartProvider>
 
-          {/* NAVBAR */}
           <Navbar />
 
-          {/* MAIN CONTENT */}
-          <main className="min-h-screen pt-20 px-4 md:px-8 lg:px-12 bg-white">
+          <main className="min-h-screen pt-16 md:pt-20 px-4 md:px-8 lg:px-12">
             {children}
           </main>
 
-          {/* FOOTER */}
           <Footer />
 
-          {/* WHATSAPP BUTTON */}
           <WhatsAppButton />
 
         </CartProvider>
